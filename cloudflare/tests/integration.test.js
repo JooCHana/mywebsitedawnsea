@@ -19,7 +19,13 @@ test('Workers integration: accounts, permissions, comments, upload, range, moder
  }
  async function auth(path,username,pw){const page=await req(path),html=await page.text(),id=html.match(/name="challenge" value="([a-f0-9]+)"/)[1],sum=html.match(/验证码：(\d+) \+ (\d+)/);return req(path,{method:'POST',data:{username,password:pw,confirm:pw,phone:"13800138001",email:"reader@example.com",challenge:id,answer:String(Number(sum[1])+Number(sum[2]))}});}
  for(const path of ['/','/observations','/diary','/essays','/videos','/login','/register'])assert.equal((await req(path)).status,200,path);
- assert.match(await (await req('/')).text(), /href="\/portal"/);
+ const frontPage = await (await req('/')).text();
+ assert.match(frontPage, /<body class="front-page">/);
+ assert.match(frontPage, /href="\/front-page\.css"/);
+ assert.match(frontPage, /href="\/portal"/);
+ assert.match(frontPage, /id="recent-posts"/);
+ assert.match(frontPage, /id="recent-discussions"/);
+ assert.doesNotMatch(await (await req('/work')).text(), /front-page\.css/);
  for (const [path, title] of [['/portal', '门户首页'], ['/portal/notices', '通知公告'], ['/portal/links', '常用入口']]) {
   const response = await req(path);
   assert.equal(response.status, 200, path);

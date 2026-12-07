@@ -1,0 +1,197 @@
+.front-page {
+  --portal-bg: #edf3f8;
+  --portal-paper: #fff;
+  --portal-line: #d1dfe9;
+  --portal-panel: #e1edf6;
+  --portal-title: #153c57;
+  --portal-blue: #115d90;
+  --portal-nav: #10598a;
+  --portal-active: #08385d;
+  --portal-gutter: clamp(16px, 3vw, 42px);
+  --portal-width: 1360px;
+  --portal-photo: url("/sea-day.png");
+  --portal-overlay: #f0f8f1eb;
+  --portal-scrim: #eef7fa42;
+  --portal-focus: #bc6722;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--portal-bg);
+}
+
+[data-theme="night"] .front-page {
+  --portal-bg: #101b2a;
+  --portal-paper: #18273b;
+  --portal-line: #34465c;
+  --portal-panel: #223950;
+  --portal-title: #e0edf6;
+  --portal-blue: #93cdf2;
+  --portal-nav: #183e5e;
+  --portal-active: #0c2a43;
+  --portal-photo: url("/sea-night.png");
+  --portal-overlay: #0c1829ed;
+  --portal-scrim: #0c18294d;
+  --portal-focus: #f5c988;
+}
+
+.front-page a:focus-visible,
+.front-page button:focus-visible {
+  outline: 3px solid var(--portal-focus);
+  outline-offset: 2px;
+}
+
+.home-masthead {
+  background: linear-gradient(90deg, var(--portal-overlay), var(--portal-scrim)),
+    var(--portal-photo) center 49% / cover;
+  border-bottom: 1px solid var(--portal-line);
+}
+
+.home-masthead-inner,
+.home-navigation .side-nav,
+.home-frame {
+  width: min(calc(100% - 2 * var(--portal-gutter)), var(--portal-width));
+  margin-inline: auto;
+}
+
+.home-masthead-inner {
+  min-height: clamp(138px, 14vw, 196px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 20px;
+}
+
+.home-masthead .profile-brand {
+  color: var(--portal-title);
+  width: fit-content;
+  font-weight: 750;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.home-masthead .profile-brand span {
+  margin-top: 8px;
+  color: var(--portal-title);
+  font-size: .72rem;
+  letter-spacing: .2em;
+}
+
+.home-motto { display: block; margin-top: 12px; color: var(--portal-title); font-size: .86rem; }
+.home-account { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 12px; }
+.home-account a { color: var(--portal-title); white-space: nowrap; }
+.home-account form { margin: 0; }
+
+.home-navigation { background: var(--portal-nav); }
+.home-navigation .side-nav { display: flex; gap: 0; overflow-x: auto; padding: 0; }
+.home-navigation .side-nav a {
+  color: #fff;
+  border-radius: 0;
+  padding: 12px clamp(13px, 2.2vw, 35px);
+  white-space: nowrap;
+  font-size: .95rem;
+  font-weight: 650;
+}
+.home-navigation .side-nav a:hover,
+.home-navigation .side-nav a[aria-current] {
+  color: #fff;
+  background: var(--portal-active);
+}
+.home-navigation .side-nav a[aria-current] { box-shadow: inset 0 -3px #efc48a; }
+.home-navigation .side-nav a:focus-visible { outline-offset: -4px; }
+
+.home-frame {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(0, 4.6fr);
+  align-items: start;
+  gap: 16px;
+  margin-block: 18px 32px;
+}
+
+.home-sidebar { display: grid; gap: 14px; }
+.home-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(245px, 1fr);
+  grid-template-areas: "feature discussions" "posts discussions";
+  max-width: none;
+  align-items: start;
+  gap: 16px;
+}
+
+.home-panel { min-width: 0; border: 1px solid var(--portal-line); background: var(--portal-paper); }
+.home-panel-title,
+.front-page .section-head {
+  margin: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--portal-line);
+  border-radius: 0;
+  background: var(--portal-panel);
+  color: var(--portal-title);
+}
+.home-panel-title,
+.front-page .section-head h2 { font-size: 1.05rem; line-height: 1.45; }
+.front-page .section-head h2 { padding-left: 10px; border-left: 3px solid var(--portal-blue); }
+.front-page .section-head small { display: inline-block; }
+.front-page .section-head a,
+.home-profile .theme-buttons [aria-pressed="true"],
+.home-sidebar .contacts a,
+.home-sidebar .contacts button { color: var(--portal-blue); }
+
+.home-profile { padding: 13px 14px; }
+.home-profile .portrait { display: block; float: none; width: 62px; height: 62px; margin: 0 0 6px; }
+.home-profile .profile-name { font-size: 1.1rem; font-weight: 700; margin: 0; }
+.home-profile .bio, .home-profile .location { font-size: .83rem; }
+.home-profile .location { display: block; margin: 8px 0; }
+.home-profile .theme-buttons {
+  position: static;
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+}
+.home-profile .theme-buttons button { padding: 4px 7px; font-size: .73rem; }
+.home-sidebar .contacts { display: grid; margin: 0; padding: 10px 14px; border: 0; }
+.home-sidebar .contacts a,
+.home-sidebar .contacts button { font-size: .78rem; }
+.home-sidebar .contacts small:empty { display: none; }
+
+.front-page .welcome {
+  grid-area: feature;
+  display: flex;
+  min-height: clamp(238px, 23vw, 340px);
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0;
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid var(--portal-line);
+  border-radius: 0;
+  color: #fff;
+  background: linear-gradient(0deg, #081b2def, #0d1d3020 90%), var(--portal-photo) center 55% / cover;
+}
+.front-page .welcome h1 { font-size: clamp(1.6rem, 2.8vw, 2.55rem); line-height: 1.3; }
+.front-page .welcome p,
+.front-page .welcome .eyebrow,
+.front-page .weather-note { color: #f1f7fc; }
+.front-page .welcome .eyebrow { font-size: .73rem; letter-spacing: .12em; }
+.front-page .weather-note { display: block; }
+
+.home-posts { grid-area: posts; }
+.home-discussions { grid-area: discussions; }
+.front-page .feed { display: block; }
+.home-panel .card { padding: 14px 16px 16px; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.home-panel .card + .card { border-top: 1px dashed var(--portal-line); }
+.home-panel .tweet h2 { font-size: 1.12rem; margin-top: 9px; }
+.home-panel .tweet .post-body { margin: 7px 0 8px; }
+.home-panel .tweet .read-link { color: var(--portal-blue); font-size: .83rem; }
+.home-panel .entry h3 { color: var(--portal-title); font-size: .97rem; margin: 0; }
+.home-panel .entry p { color: var(--soft); font-size: .8rem; margin: 4px 0 0; }
+.front-page footer { margin-top: 0; padding: 16px; border-top: 3px solid var(--portal-nav); background: var(--portal-paper); }
+
+@media (max-width: 1000px) {
+  .home-main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "feature" "discussions" "posts"; }
+  .front-page .section-head small { display: none; }
+}
+
+@media (max-width: 660px) {
+  .home-frame { grid-template-columns: minmax(0, 1fr); }
+  .home-sidebar { grid-row: 2; grid-template-columns: minmax(0, 1fr); }
+  .home-navigation .side-nav { width: 100%; }
+  .front-page .weather-note { display: none; }
+}

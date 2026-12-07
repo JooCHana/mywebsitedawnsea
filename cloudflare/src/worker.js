@@ -45,7 +45,7 @@ async function route(req,env,ctx) {
  if(method==='POST'&&Number(req.headers.get('Content-Length')||0)>21*1024*1024)fail(413,'上传最大 20MB。');
  if(!env.DB)fail(503,'数据库尚未配置，请完成部署文档中的 D1 绑定与初始化。');
  const user=await userFor(req,env),settings=await env.DB.prepare('SELECT * FROM settings WHERE id=1').first();
- const render=(title,body)=>page(title,body,user,settings);
+ const render=(title,body,options)=>page(title,body,user,settings,options);
  const ip=req.headers.get('CF-Connecting-IP')||'local';
  if(method==='POST')await rate(env,`post:${ip}`,120,60);
  // Cleanup is bounded by the rolling quotas and runs outside the response path.
