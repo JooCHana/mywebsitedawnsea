@@ -1,5 +1,6 @@
 import {shell as page} from './layout.js';
 import {community} from './community.js';
+import {renderPortal} from './portal.js';
 import {escape as e,random,digest,hashPassword,verifyPassword,canRead,uploadType} from './security.js';
 const kinds={article:'所见所闻',diary:'每日日记',essay:'观点随笔',video:'视频'};
 const paths={'/observations':'article','/diary':'diary','/essays':'essay','/videos':'video'};
@@ -35,6 +36,10 @@ const postEditor=(post={})=>`<form method="post" action="/admin/post"><input typ
 async function route(req,env,ctx) {
  const url=new URL(req.url),path=url.pathname.replace(/\/$/,'')||'/',method=req.method;
  if(!['GET','HEAD','POST'].includes(method))fail(405,'不支持的请求方法。');
+ if((method==='GET'||method==='HEAD')&&(path==='/portal'||path.startsWith('/portal/'))) {
+  const portal=renderPortal(path);
+  if(portal)return portal;
+ }
  // Same-origin POSTs only: blocks login CSRF, forged forms and cross-site uploads.
  if(method==='POST'&&req.headers.get('Origin')!==url.origin)fail(403,'请求来源校验失败，请从本站页面提交。');
  if(method==='POST'&&Number(req.headers.get('Content-Length')||0)>21*1024*1024)fail(413,'上传最大 20MB。');

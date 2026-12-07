@@ -19,6 +19,17 @@ test('Workers integration: accounts, permissions, comments, upload, range, moder
  }
  async function auth(path,username,pw){const page=await req(path),html=await page.text(),id=html.match(/name="challenge" value="([a-f0-9]+)"/)[1],sum=html.match(/验证码：(\d+) \+ (\d+)/);return req(path,{method:'POST',data:{username,password:pw,confirm:pw,phone:"13800138001",email:"reader@example.com",challenge:id,answer:String(Number(sum[1])+Number(sum[2]))}});}
  for(const path of ['/','/observations','/diary','/essays','/videos','/login','/register'])assert.equal((await req(path)).status,200,path);
+ assert.match(await (await req('/')).text(), /href="\/portal"/);
+ for (const [path, title] of [['/portal', '门户首页'], ['/portal/notices', '通知公告'], ['/portal/links', '常用入口']]) {
+  const response = await req(path);
+  assert.equal(response.status, 200, path);
+  const html = await response.text();
+  assert.ok(html.includes(`<title>${title} · 凌晨的海</title>`));
+  assert.ok(html.includes(`href="${path}" aria-current="page"`));
+  for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) assert.match(url, /^\/(?!\/)/);
+ }
+ assert.equal((await req('/portal/missing')).status, 404);
+ assert.equal((await req('/portal/notices', {method: 'HEAD'})).status, 200);
  assert.equal((await req('/admin')).status,303);
  assert.equal((await req('/register',{method:'POST',origin:'https://evil.test',data:{}})).status,403);
  assert.equal((await auth('/register','reader',password)).status,303);
